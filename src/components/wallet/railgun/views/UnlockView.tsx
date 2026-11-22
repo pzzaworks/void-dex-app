@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { HiLockClosed, HiEye, HiEyeSlash } from 'react-icons/hi2';
+import { TERMS_URL, PRIVACY_URL } from '@/constants/legal';
 
 interface UnlockViewProps {
   railgunAddress: string | null;
@@ -84,11 +85,11 @@ export function UnlockView({
 
       <p className="text-sm text-void-muted text-center px-2 py-2">
         By unlocking your wallet, you agree to our{' '}
-        <a href="/terms" className="text-void-accent hover:underline">
+        <a href={TERMS_URL} target="_blank" rel="noopener noreferrer" className="text-void-accent hover:underline">
           Terms of Service
         </a>{' '}
         and{' '}
-        <a href="/privacy" className="text-void-accent hover:underline">
+        <a href={PRIVACY_URL} target="_blank" rel="noopener noreferrer" className="text-void-accent hover:underline">
           Privacy Policy
         </a>
         .

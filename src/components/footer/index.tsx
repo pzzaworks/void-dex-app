@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { useAccount } from 'wagmi';
 import { PrivacyStatusIndicator } from '@/components/header/PrivacyStatusIndicator';
+import { TERMS_URL, PRIVACY_URL } from '@/constants/legal';
 
 export function Footer() {
   const currentYear = new Date().getFullYear();
@@ -35,13 +36,17 @@ export function Footer() {
               Docs
             </Link>
             <Link
-              href="/terms"
+              href={TERMS_URL}
+              target="_blank"
+              rel="noopener noreferrer"
               className="text-sm text-void-muted hover:text-void-text transition-colors"
             >
               Terms
             </Link>
             <Link
-              href="/privacy"
+              href={PRIVACY_URL}
+              target="_blank"
+              rel="noopener noreferrer"
               className="text-sm text-void-muted hover:text-void-text transition-colors"
             >
               Privacy
@@ -78,22 +83,20 @@ export function Footer() {
             Docs
           </Link>
           <Link
-            href="/terms"
+            href={TERMS_URL}
+            target="_blank"
+            rel="noopener noreferrer"
             className="text-sm text-void-muted hover:text-void-text transition-colors"
           >
             Terms
           </Link>
           <Link
-            href="/privacy"
+            href={PRIVACY_URL}
+            target="_blank"
+            rel="noopener noreferrer"
             className="text-sm text-void-muted hover:text-void-text transition-colors"
           >
             Privacy
-          </Link>
-          <Link
-            href="/cookies"
-            className="text-sm text-void-muted hover:text-void-text transition-colors"
-          >
-            Cookies
           </Link>
         </div>
 

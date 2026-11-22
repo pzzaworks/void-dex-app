@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
+import { PRIVACY_URL } from '@/constants/legal';
 
 export function CookieBanner() {
   const [isVisible, setIsVisible] = useState(false);
@@ -29,8 +30,8 @@ export function CookieBanner() {
     <div className="fixed bottom-16 left-4 right-4 sm:left-auto sm:right-4 sm:max-w-md z-50 bg-void-dark border border-void-border rounded-xl p-4 shadow-2xl">
       <div className="text-sm text-void-text mb-3">
         We use cookies to enhance your experience. By continuing to use VoidDex, you agree to our{' '}
-        <Link href="/cookies" className="text-void-accent hover:underline">
-          Cookie Policy
+        <Link href={PRIVACY_URL} target="_blank" rel="noopener noreferrer" className="text-void-accent hover:underline">
+          Privacy Policy
         </Link>
         .
       </div>

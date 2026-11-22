@@ -7,6 +7,13 @@ const require = createRequire(import.meta.url);
 const nextConfig = {
   output: 'standalone', // Required for Docker deployment
   reactStrictMode: true,
+  // Legal pages are shared across pzzaworks projects and live on pzza.works.
+  async redirects() {
+    return [
+      { source: '/terms', destination: 'https://pzza.works/terms-conditions', permanent: true },
+      { source: '/:page(privacy|cookies)', destination: 'https://pzza.works/privacy-policy', permanent: true },
+    ];
+  },
   // Handle problematic packages
   outputFileTracingExcludes: {
     '*': [
