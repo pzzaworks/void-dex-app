@@ -33,6 +33,21 @@ Your keys stay with you:
 - ZK proofs generated locally via WASM
 - Server only handles non-sensitive quote aggregation
 
+## Deployments
+
+VoidDex runs on the **Sepolia testnet only**. There is no mainnet deployment yet.
+
+The app itself is not deployed at a public URL: this repository does not reference a hosted instance (`metadataBase` in `src/app/layout.tsx` is `http://localhost:3000`), so run it locally with the steps above.
+
+The app sends swaps to these contracts, configured in [`src/constants/contracts.ts`](src/constants/contracts.ts) (`VOIDDEX_ROUTER`, deployed 2026-01-02):
+
+| Network | Chain ID | Contract | Address |
+|---------|----------|----------|---------|
+| Sepolia | 11155111 | VoidDexRouter | [`0x5A175fFF5B27a1f98b29c6EbB0f1Aac0181fF456`](https://sepolia.etherscan.io/address/0x5A175fFF5B27a1f98b29c6EbB0f1Aac0181fF456) |
+| Sepolia | 11155111 | UniswapV3Adapter (`uniswap_v3`) | [`0x46d768aA13A86d746611676035287a0E1a0e15e8`](https://sepolia.etherscan.io/address/0x46d768aA13A86d746611676035287a0E1a0e15e8) |
+
+The wallet can also connect to Ethereum, Polygon, Arbitrum and BNB Chain (`src/lib/wagmi.ts`), but no router is configured for them, so the app blocks swaps there with "VoidDex Router not available on this network". Contract sources live in [void-dex-contracts](https://github.com/pzzaworks/void-dex-contracts).
+
 ## Documentation
 
 For detailed documentation, visit [https://pzza.works/products/void-dex](https://pzza.works/products/void-dex)
