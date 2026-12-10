@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createSequentialProvider } from '@/lib/rpc';
 import { encodeFunctionData, encodeAbiParameters, keccak256, toHex } from 'viem';
+import { getSwapDeadline } from '@/constants/contracts';
 
 // Relay Adapt Contract addresses per chain - these are protocol constants
 const RELAY_ADAPT_CONTRACTS: Record<number, string> = {
@@ -31,6 +32,7 @@ const VOID_DEX_ROUTER_ABI = [
           { name: 'dexData', type: 'bytes' },
         ],
       },
+      { name: 'deadline', type: 'uint256' },
     ],
     outputs: [{ name: 'totalAmountOut', type: 'uint256' }],
     stateMutability: 'payable',
@@ -147,6 +149,7 @@ export async function POST(request: NextRequest) {
         BigInt(amountIn),
         BigInt(minAmountOut || '0'),
         routeSteps,
+        getSwapDeadline(),
       ],
     });
 

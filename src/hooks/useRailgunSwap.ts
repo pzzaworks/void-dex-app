@@ -5,6 +5,7 @@ import { useRailgun } from '@/providers/RailgunProvider';
 import { useFeeSettings } from '@/providers/FeeSettingsProvider';
 import { encodeFunctionData, isAddress } from 'viem';
 import { getAddress as ethersGetAddress } from 'ethers';
+import { getSwapDeadline } from '@/constants/contracts';
 
 export interface SwapRoute {
   dexId: string;
@@ -52,6 +53,7 @@ const VOID_DEX_ROUTER_ABI = [
           { name: 'dexData', type: 'bytes' },
         ],
       },
+      { name: 'deadline', type: 'uint256' },
     ],
     outputs: [{ name: 'totalAmountOut', type: 'uint256' }],
     stateMutability: 'payable',
@@ -77,6 +79,7 @@ const VOID_DEX_ROUTER_SEQUENTIAL_ABI = [
           { name: 'dexData', type: 'bytes' },
         ],
       },
+      { name: 'deadline', type: 'uint256' },
     ],
     outputs: [{ name: 'finalAmountOut', type: 'uint256' }],
     stateMutability: 'payable',
@@ -837,6 +840,7 @@ function encodeSwapCallData(params: RailgunSwapParams): string {
         BigInt(params.amountIn),
         BigInt(params.minAmountOut),
         steps,
+        getSwapDeadline(),
       ],
     });
   }
@@ -858,6 +862,7 @@ function encodeSwapCallData(params: RailgunSwapParams): string {
       BigInt(params.amountIn),
       BigInt(params.minAmountOut),
       routeSteps,
+      getSwapDeadline(),
     ],
   });
 }
