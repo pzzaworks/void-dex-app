@@ -14,7 +14,7 @@ interface PrivacyState {
 const STORAGE_KEY = 'voiddex_privacy_mode';
 
 export function usePrivacy() {
-  const { isReady: isRailgunReady, wallet, balances } = useRailgun();
+  const { isReady: isRailgunReady, wallet, shieldedBalances } = useRailgun();
   const [privacyState, setPrivacyState] = useState<PrivacyState>({
     level: 'partial',
     isRailgunWallet: false,
@@ -25,8 +25,9 @@ export function usePrivacy() {
   useEffect(() => {
     if (isRailgunReady && wallet) {
       // Check if user has any shielded balance
-      const hasBalance = balances && Object.keys(balances).length > 0 &&
-        Object.values(balances).some(balance => BigInt(balance.amount || '0') > BigInt(0));
+      const hasBalance = Array.from(shieldedBalances.values()).some(
+        (balance) => balance.total > BigInt(0),
+      );
 
       setPrivacyState({
         level: 'full',
@@ -42,7 +43,7 @@ export function usePrivacy() {
         hasShieldedBalance: false,
       });
     }
-  }, [isRailgunReady, wallet, balances]);
+  }, [isRailgunReady, wallet, shieldedBalances]);
 
   const setPrivacyLevel = useCallback((level: PrivacyLevel) => {
     setPrivacyState((prev) => ({ ...prev, level }));

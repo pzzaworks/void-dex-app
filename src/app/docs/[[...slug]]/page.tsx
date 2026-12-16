@@ -15,18 +15,14 @@ export default async function Page({ params }: { params: Promise<{ slug?: string
   const page = source.getPage(slug);
   if (!page) notFound();
 
-  const pageData = page.data as Record<string, unknown>;
-  const MDX = pageData.body as React.ComponentType<{ components: typeof defaultMdxComponents }>;
+  const MDX = page.data.body;
 
   return (
-    <DocsPage
-      toc={pageData.toc as { title: string; url: string; depth: number }[]}
-      full={pageData.full as boolean}
-    >
+    <DocsPage toc={page.data.toc} full={page.data.full}>
       <DocsTitle>{page.data.title}</DocsTitle>
       <DocsDescription>{page.data.description}</DocsDescription>
       <DocsBody>
-        <MDX components={{ ...defaultMdxComponents, Mermaid, Tab, Tabs } as typeof defaultMdxComponents} />
+        <MDX components={{ ...defaultMdxComponents, Mermaid, Tab, Tabs }} />
       </DocsBody>
     </DocsPage>
   );

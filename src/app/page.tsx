@@ -45,7 +45,7 @@ export default function SwapPage() {
   const { openConnectModal } = useConnectModal();
   const { isRailgunWallet } = usePrivacy();
   const { isAuthenticated, signIn, checkAuth } = useAuth();
-  const { selectedFeeToken } = useFeeSettings();
+  const { feeToken } = useFeeSettings();
 
   // Check auth and auto sign-in when wallet connects
   const authChecked = useRef(false);
@@ -689,7 +689,7 @@ export default function SwapPage() {
               <div className="flex items-center gap-3 text-sm whitespace-nowrap">
                 <span>{slippage}% slippage</span>
                 <span className="text-void-muted">•</span>
-                <span>Fee: {selectedFeeToken?.symbol || 'WETH'}</span>
+                <span>Fee: {feeToken?.symbol || 'WETH'}</span>
                 <HiChevronDown
                   className={`w-4 h-4 shrink-0 transition-transform duration-200 ${showSettings ? 'rotate-180' : ''}`}
                 />
