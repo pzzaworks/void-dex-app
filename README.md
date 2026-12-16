@@ -71,12 +71,12 @@ The wallet can also connect to Ethereum, Polygon, Arbitrum and BNB Chain (`src/l
 ```bash
 git clone https://github.com/pzzaworks/void-dex-app.git
 cd void-dex-app
-npm install
+npm ci --legacy-peer-deps
 cp .env.local.example .env.local   # then fill in the values
 npm run dev
 ```
 
-Open [http://localhost:3012](http://localhost:3012). The `postinstall` step runs `scripts/patch-fumadocs.js`, which patches fumadocs-ui so the docs build under webpack. The Dockerfile installs with `--legacy-peer-deps`; use the same flag if `npm install` reports peer dependency conflicts.
+Open [http://localhost:3012](http://localhost:3012). Install with `npm ci --legacy-peer-deps` so you get the exact versions in `package-lock.json`, the same way the Dockerfile does. The `postinstall` step runs `scripts/patch-fumadocs.js`, which rewrites a sidebar export in older fumadocs-ui releases so the docs build under webpack; it skips files that are not present, so it is a no-op for the locked fumadocs-ui version.
 
 The [Quick Start guide](content/docs/quick-start.mdx) (also at `/docs/quick-start` in the running app) walks through connecting a wallet, creating a private wallet, shielding and swapping.
 
@@ -120,11 +120,10 @@ For the full picture, including fees and the security model, see the in-app docs
 
 ## Deployment
 
-The [`Dockerfile`](Dockerfile) builds a Next.js standalone image from `.env.production`, and [`docker-compose.yml`](docker-compose.yml) runs it on port 3012 on an external `voiddex-network` Docker network shared with the API. The image installs dependencies with `npm ci`, and `package-lock.json` is gitignored, so generate it with `npm install` before building.
+The [`Dockerfile`](Dockerfile) builds a Next.js standalone image from `.env.production`, and [`docker-compose.yml`](docker-compose.yml) runs it on port 3012 on an external `voiddex-network` Docker network shared with the API. The image installs dependencies from `package-lock.json` with `npm ci --legacy-peer-deps`.
 
 ```bash
 cp .env.production.example .env.production   # then fill in the values
-npm install                                   # creates package-lock.json for npm ci
 docker build -t voiddex-app:latest .
 docker network create voiddex-network         # once
 docker compose up -d
@@ -141,7 +140,7 @@ Contributions are welcome. For larger changes, open an issue or a discussion fir
 
 ## Security
 
-VoidDex is a testnet project. The VoidDex router and adapter contracts have not been audited (Railgun's own contracts are separate and not part of this project). Do not use VoidDex with real funds. Please do not report security issues in public issues or discussions; contact the maintainers privately through the [pzzaworks GitHub profile](https://github.com/pzzaworks) instead.
+VoidDex is a testnet project. The VoidDex router and adapter contracts have not been audited (Railgun's own contracts are separate and not part of this project). Do not use VoidDex with real funds. Please do not report security issues in public issues or discussions. Report them privately through [GitHub private vulnerability reporting](https://github.com/pzzaworks/void-dex-app/security/advisories/new) instead.
 
 ## License
 
