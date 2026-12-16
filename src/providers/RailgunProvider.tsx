@@ -11,7 +11,7 @@ import {
 } from 'react';
 import { useAccount } from 'wagmi';
 import { useRailgunWallet, type RailgunWalletStatus } from '@/hooks/useRailgunWallet';
-import type { RailgunWalletInfo, NetworkNameType, TokenBalanceInfo } from '@/services/railgun';
+import type { RailgunWalletInfo, NetworkNameType } from '@/services/railgun';
 import {
   getNetworkForChain,
   loadNetworkProvider,
@@ -265,7 +265,7 @@ export function RailgunProvider({ children }: { children: React.ReactNode }) {
       await refreshBalances(chain, [railgunWallet.wallet.id]);
 
       // Fetch token list from API (get all tokens for this chain)
-      let tokenAddresses: string[] = [];
+      const tokenAddresses: string[] = [];
       const tokenDecimalsMap = new Map<string, number>();
       try {
         const tokensResponse = await getTokens({ chainId: networkChainId, limit: 50 });

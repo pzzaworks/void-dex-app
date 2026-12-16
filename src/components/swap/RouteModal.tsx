@@ -41,7 +41,6 @@ export function RouteModal({ isOpen, onClose, quote, isRailgunWallet = false }: 
     ? (10000 - RAILGUN_UNSHIELD_FEE_BPS) / 10000
     : 1;
 
-  const netFromAmount = parseFloat(fromAmount) * feeMultiplier;
   const netToAmount = parseFloat(toAmount) * feeMultiplier;
 
   // Build route steps for display

@@ -406,8 +406,6 @@ export async function initializeRailgun(): Promise<void> {
           }
 
           const isVkey = path.includes('vkey');
-          const isZkey = path.includes('zkey');
-          const isWasm = path.includes('wasm');
 
           for (const tryPath of pathsToTry) {
             const data = await artifactStorage.getItem<string | ArrayBuffer>(tryPath);

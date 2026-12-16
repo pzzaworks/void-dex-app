@@ -39,9 +39,6 @@ interface FeeBreakdown {
   netSwapAmount: string;
 }
 
-// ETH has 18 decimals - this is a protocol constant, not a hardcoded estimate
-const GAS_TOKEN_DECIMALS = 18;
-
 export function SwapDetails({
   quote,
   sellAmount,

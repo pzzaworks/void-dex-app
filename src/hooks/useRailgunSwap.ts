@@ -464,13 +464,6 @@ export function useRailgunSwap() {
         const GAS_TOKEN_DECIMALS = 18; // ETH
         const effectiveGasPrice = isTestnet ? gasPrice : maxFeePerGas;
 
-        // Get actual token decimals for input token
-        const inputTokenDecimals = await publicClient.readContract({
-          address: validatedTokenIn as `0x${string}`,
-          abi: [{ name: 'decimals', type: 'function', inputs: [], outputs: [{ type: 'uint8' }], stateMutability: 'view' }],
-          functionName: 'decimals',
-        }) as number;
-
         // ============================================================
         // STEP 1: Get actual gas estimate from SDK
         // ============================================================

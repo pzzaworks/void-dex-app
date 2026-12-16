@@ -785,7 +785,7 @@ export default function SwapPage() {
 
                     if (isSequentialSwap) {
                       // Sequential multi-hop swap (A->B->C)
-                      const sequentialSteps = quote.route.steps.map((step, index) => {
+                      const sequentialSteps = quote.route.steps.map((step) => {
                         const dexIdBytes32 = keccak256(toHex(step.dexId));
 
                         // Get the output token address for this step

@@ -307,7 +307,7 @@ export function ShieldModal({ isOpen, onClose, initialMode = 'shield', initialTo
       const balance = getShieldedBalance();
       setAmount(formatBalance(balance, selectedToken.decimals));
     }
-  }, [mode, selectedToken, getPublicBalance, getShieldedBalance, formatBalance]);
+  }, [mode, selectedToken, getPublicBalance, getShieldedBalance]);
 
   // Handle shield/unshield
   const handleSubmit = useCallback(async () => {

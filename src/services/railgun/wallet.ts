@@ -1,3 +1,4 @@
+import { Mnemonic, randomBytes } from 'ethers';
 import { initializeRailgun } from './init';
 import {
   NetworkNameType,
@@ -44,9 +45,6 @@ export async function generateMnemonicAsync(): Promise<string> {
  * Uses ethers.js Mnemonic with proper BIP-39 checksum
  */
 export function generateMnemonic(): string {
-  // Import ethers synchronously (works in browser after initial load)
-  // eslint-disable-next-line @typescript-eslint/no-var-requires
-  const { Mnemonic, randomBytes } = require('ethers');
   const mnemonic = Mnemonic.fromEntropy(randomBytes(16)).phrase.trim();
   return mnemonic;
 }
@@ -198,7 +196,7 @@ export async function loadPrivateWalletWithKey(
         ...walletInfo,
         encryptionKey,
       };
-    } catch (error: any) {
+    } catch (error: unknown) {
       const lastError = error instanceof Error ? error : new Error('Unknown error');
       const errorMsg = lastError.message?.toLowerCase() || '';
 
@@ -213,7 +211,7 @@ export async function loadPrivateWalletWithKey(
       }
 
       // Unexpected error - log it
-      console.error('[RAILGUN] Wallet load failed:', error?.message || error);
+      console.error('[RAILGUN] Wallet load failed:', error instanceof Error ? error.message || error : error);
       throw new Error(lastError.message || 'Could not load RAILGUN wallet. Please try again.');
     } finally {
       walletLoadingPromise = null;
