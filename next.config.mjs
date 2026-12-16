@@ -26,10 +26,6 @@ const nextConfig = {
   outputFileTracingIncludes: {
     '/api/**': [],
   },
-  typescript: {
-    // Ignore type errors in node_modules (caused by TypeScript 5.9 Buffer type changes)
-    ignoreBuildErrors: true,
-  },
   images: {
     remotePatterns: [
       {

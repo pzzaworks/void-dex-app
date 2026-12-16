@@ -99,7 +99,7 @@ See [`.env.local.example`](.env.local.example) for development and [`.env.produc
 | Command | Description |
 | --- | --- |
 | `npm run dev` | Start the development server on port 3012 |
-| `npm run build` | Build for production (webpack) |
+| `npm run build` | Build for production (webpack); fails on TypeScript errors |
 | `npm run start` | Serve the production build on port 3012 |
 | `npm run lint` | Run ESLint on `src/` with `--fix` |
 | `npm run format` | Format `src/` with Prettier |
